@@ -1,6 +1,6 @@
 <p align="center"><img src="assets/wordmark.png" alt="kaurora" width="420"></p>
 
-Sistema pessoal do Karllos sobre [Aurora](https://getaurora.dev) (Universal Blue),
+Sistema pessoal sobre [Aurora](https://getaurora.dev) (Universal Blue),
 buildado com [BlueBuild](https://blue-build.org). Tudo empilhável:
 canal + common + host + perfil.
 
