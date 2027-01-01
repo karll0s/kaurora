@@ -1,0 +1,39 @@
+[Plymouth Theme]
+Name=kaurora
+Description=Logo do firmware (BGRT) com kaurora embaixo
+ModuleName=two-step
+[two-step]
+Font=Sans 12
+TitleFont=Sans Light 30
+ImageDir=/usr/share/plymouth/themes/kaurora
+DialogHorizontalAlignment=.5
+DialogVerticalAlignment=.85
+TitleHorizontalAlignment=.5
+TitleVerticalAlignment=.382
+HorizontalAlignment=.5
+VerticalAlignment=.7
+WatermarkHorizontalAlignment=.5
+WatermarkVerticalAlignment=.92
+Transition=none
+TransitionDuration=0.0
+BackgroundStartColor=0x000000
+BackgroundEndColor=0x000000
+ProgressBarBackgroundColor=0x606060
+ProgressBarForegroundColor=0x2dd4bf
+DialogClearsFirmwareBackground=false
+MessageBelowAnimation=true
+[boot-up]
+UseEndAnimation=false
+UseFirmwareBackground=true
+[shutdown]
+UseEndAnimation=false
+UseFirmwareBackground=true
+[reboot]
+UseEndAnimation=false
+UseFirmwareBackground=true
+[updates]
+SuppressMessages=true
+ProgressBarShowPercentComplete=true
+UseProgressBar=true
+Title=Instalando atualizações...
+SubTitle=Não desligue o computador

@@ -1,0 +1,5 @@
+[Unit]
+Description=kaurora snapshot semanal da home
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/kaurora-snapshots

@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=https://schema.blue-build.org/recipe-v1.json
+# Publicada em ghcr.io/karll0s/kaurora-dx
+name: kaurora-dx
+description: kaurora (kaurora) DX - Aurora DX (dev) personalizado
+base-image: ghcr.io/ublue-os/aurora-dx
+image-version: stable
+modules:
+  - from-file: ../modules/common.yml

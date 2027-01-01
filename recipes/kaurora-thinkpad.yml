@@ -1,0 +1,7 @@
+name: kaurora-thinkpad
+description: kaurora stable para ThinkPad T14 Gen 2i
+base-image: ghcr.io/ublue-os/aurora
+image-version: stable
+modules:
+  - from-file: ../modules/common.yml
+  - from-file: ../modules/hosts/thinkpad-t14.yml

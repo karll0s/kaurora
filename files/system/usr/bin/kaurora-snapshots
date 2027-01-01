@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# kaurora: snapshots semanais da home (manter 4) + scrub mensal
+set -euo pipefail
+SNAPDIR=/var/home/.snapshots
+mkdir -p "$SNAPDIR"
+ts=$(date +%Y%m%d-%H%M)
+btrfs subvolume snapshot -r /var/home "$SNAPDIR/home-$ts"
+# retencao: manter os 4 mais recentes
+ls -1d "$SNAPDIR"/home-* 2>/dev/null | sort | head -n -4 | while read -r old; do
+  btrfs subvolume delete "$old"
+done
+echo "Snapshot criado: home-$ts"

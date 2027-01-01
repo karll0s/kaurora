@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=https://schema.blue-build.org/recipe-v1.json
+# Publicada em ghcr.io/karll0s/kaurora-latest
+name: kaurora-latest
+description: kaurora (kaurora) latest - Aurora latest personalizado
+base-image: ghcr.io/ublue-os/aurora
+image-version: latest
+modules:
+  - from-file: ../modules/common.yml

@@ -1,0 +1,114 @@
+# Módulos compartilhados por todas as variantes do kaurora
+modules:
+  - type: dnf
+    repos:
+      # Remove os repositórios adicionados depois do build; os pacotes já ficam na imagem.
+      cleanup: true
+      copr:
+        # Stacer (fork mantido pelo QuentiumYT)
+        - quentium/Stacer
+    install:
+      packages:
+        - kitty
+        - papirus-icon-theme # Papirus-Dark como tema de icones
+        - tlp # gerenciamento de energia (no lugar do power-profiles-daemon)
+        - tlp-rdw
+        - tailscale # acesso remoto do Muse via tailnet
+        - openssh-server
+        # Handy: ditado por voz offline (RPM oficial do projeto)
+        - https://github.com/cjpais/Handy/releases/download/v0.10.3/Handy-0.10.3-1.x86_64.rpm
+        - ydotool # Handy no KDE/Wayland usa ydotool p/ digitar o texto
+        - wl-clipboard
+        - fastfetch
+        - chezmoi
+        - zram-generator
+        - btrfs-assistant # snapshots da home (sistema ja tem rollback do bootc)
+        # RPM oficial do PWAsForFirefox (o repo Packagecloud está vazio)
+        - https://github.com/filips123/PWAsForFirefox/releases/download/v2.21.0/firefoxpwa-2.21.0-1.x86_64.rpm
+        - stacer
+        # Virtualização local (QEMU/KVM + libvirt), subconjunto do que o Aurora DX traz
+        - qemu
+        - qemu-img
+        - qemu-system-x86-core
+        - libvirt
+        - libvirt-nss
+        - virt-manager
+        - virt-viewer
+        - edk2-ovmf
+        - swtpm
+    remove:
+      packages:
+        - power-profiles-daemon # substituido pelo TLP
+        - tuned # Aurora/Fedora usa tuned + tuned-ppd; sai tambem
+        - tuned-ppd
+
+  - type: fonts
+    fonts:
+      nerd-fonts:
+        - JetBrainsMono
+
+  # Aplicativos Flatpak instalados automaticamente no primeiro boot
+  # e mantidos pela configuração da imagem.
+  # System Settings, Bazaar, DistroShelf, Dolphin e Firefox já vêm no Aurora,
+  # por isso não são duplicados aqui.
+  - type: default-flatpaks
+    configurations:
+      - notify: true
+        scope: system
+        install:
+          - com.rtosta.zapzap # ZapZap
+          - com.spotify.Client # Spotify
+          - com.visualstudio.code # Visual Studio Code
+          - com.valvesoftware.Steam # Steam
+          - io.freetubeapp.FreeTube # FreeTube
+          - com.obsproject.Studio # OBS Studio
+          - md.obsidian.Obsidian # Obsidian
+          - org.onlyoffice.desktopeditors # ONLYOFFICE
+          - org.kde.haruna # Haruna
+          - org.gimp.GIMP # GIMP
+          - org.shotcut.Shotcut # Shotcut
+          - org.qbittorrent.qBittorrent # qBittorrent
+          - org.freedownloadmanager.Manager # Free Download Manager
+          - org.localsend.localsend_app # LocalSend
+          - com.steamgriddb.SGDBoop # SGDBoop
+          - com.github.mtkennerly.ludusavi # Ludusavi
+
+  - type: files
+    files:
+      - source: system
+        destination: /
+
+  # Garante zsh no /etc/passwd da imagem (root e usuarios do sistema)
+  # e no esqueleto de novos usuarios.
+  - type: systemd
+    system:
+      enabled:
+        - libvirtd.service
+        - tlp.service
+        - tailscaled.service
+        - sshd.service
+        - kaurora-scrub.timer
+        - kaurora-snapshot-home.timer
+      masked:
+        - power-profiles-daemon.service
+        - tuned.service
+        - tuned-ppd.service
+        - systemd-rfkill.service
+        - systemd-rfkill.socket
+
+  # Arquivos do sistema: fonte principal JetBrainsMono Nerd Font
+  # (fontconfig + KDE) e zsh como shell padrao de novos usuarios.
+  - type: script
+    scripts:
+      - identidade.sh
+      - wallpaper.sh
+      - splash.sh
+    snippets:
+      - "sed -i 's|:/bin/bash$|:/usr/bin/zsh|' /etc/passwd || true"
+      - "git clone --depth=1 https://github.com/ohmyzsh/ohmyzsh.git /usr/share/oh-my-zsh && git clone --depth=1 https://github.com/romkatv/powerlevel10k.git /usr/share/oh-my-zsh/custom/themes/powerlevel10k && git clone --depth=1 https://github.com/zsh-users/zsh-autosuggestions.git /usr/share/oh-my-zsh/custom/plugins/zsh-autosuggestions && git clone --depth=1 https://github.com/zsh-users/zsh-syntax-highlighting.git /usr/share/oh-my-zsh/custom/plugins/zsh-syntax-highlighting && git clone --depth=1 https://github.com/zsh-users/zsh-completions.git /usr/share/oh-my-zsh/custom/plugins/zsh-completions"
+      - "curl -fsSL https://github.com/ful1e5/Bibata_Cursor/releases/download/v2.0.7/Bibata-Original-Classic-Right.tar.xz | tar -xJ -C /usr/share/icons"
+      - "grep -q '^SHELL=' /etc/default/useradd && sed -i 's|^SHELL=.*|SHELL=/usr/bin/zsh|' /etc/default/useradd || echo 'SHELL=/usr/bin/zsh' >> /etc/default/useradd"
+
+  # Assinatura (cosign) ainda não habilitada: entra depois, quando a chave
+  # for gerada e o secret SIGNING_SECRET for cadastrado no GitHub.
+  # - type: signing

@@ -1,0 +1,2 @@
+# kaurora: zsh como shell padrao de novos usuarios
+SHELL=/usr/bin/zsh

@@ -1,0 +1,7 @@
+[Unit]
+Description=kaurora snapshot semanal da home
+[Timer]
+OnCalendar=weekly
+Persistent=true
+[Install]
+WantedBy=timers.target

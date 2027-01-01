@@ -1,0 +1,16 @@
+# Ajustes especificos ThinkPad T14 Gen 2i
+modules:
+  - type: dnf
+    install:
+      packages:
+        - thermald
+        - intel-media-driver
+        - fprintd
+        - fprintd-pam
+  - type: systemd
+    system:
+      enabled:
+        - thermald.service
+  - type: script
+    snippets:
+      - git clone --depth 1 https://gitlab.com/Scias/plasmavantage /tmp/plasmavantage && cp -r /tmp/plasmavantage/package /usr/share/plasma/plasmoids/org.kde.plasmavantage || true

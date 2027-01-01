@@ -1,0 +1,5 @@
+[Unit]
+Description=kaurora scrub mensal do Btrfs
+[Service]
+Type=oneshot
+ExecStart=/usr/sbin/btrfs scrub start -B /var/home

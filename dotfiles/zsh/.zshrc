@@ -1,0 +1,6 @@
+# kaurora - zsh com Oh My Zsh + Powerlevel10k
+export ZSH="/usr/share/oh-my-zsh"
+ZSH_THEME="powerlevel10k/powerlevel10k"
+plugins=(git zsh-autosuggestions zsh-syntax-highlighting zsh-completions)
+source $ZSH/oh-my-zsh.sh
+[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
