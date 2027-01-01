@@ -47,12 +47,11 @@ Grave no pendrive com o Fedora Media Writer e instale pelo Anaconda
 ```
 recipes/          uma por variante (canal + host)
 modules/
-  common.yml      compartilhado por todas
-  hosts/          hardware específico
-  profiles/       perfis opcionais (futuro)
+  common.yml      compartilhado por todas as variantes
+  hosts/          hardware específico (hoje: thinkpad-t14.yml)
 files/system/     vai para / na imagem (skel, temas, configs)
 files/scripts/    identidade, splash, wallpaper
-dotfiles/         fonte editável (+ formato chezmoi)
+dotfiles/         fonte editável (zsh, kde, fastfetch + formato chezmoi)
 docs/             arquitetura, paleta, roadmap, pendências
 ```
 
