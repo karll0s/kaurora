@@ -1,0 +1,34 @@
+name: build-kaurora
+on:
+  pull_request:
+  schedule:
+    - cron: "00 06 * * *" # build at 06:00 UTC every day
+  push:
+    paths-ignore: # don't rebuild if only documentation has changed
+      - "**.md"
+
+  workflow_dispatch: # allow manually triggering builds
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref || github.run_id }}-${{ inputs.brand_name }}-${{ inputs.stream_name }}
+  cancel-in-progress: true
+
+jobs:
+  build_push:
+    name: Build and push image
+    strategy:
+      fail-fast: false # stop GitHub from cancelling all matrix builds if one fails
+      matrix:
+        recipe:
+          - kaurora.yml
+          - kaurora-latest.yml
+          - kaurora-dx.yml
+          - kaurora-thinkpad.yml
+          - kaurora-thinkpad-latest.yml
+          - kaurora-thinkpad-dx.yml
+    uses: blue-build/github-action/.github/workflows/build.yml@v1.11
+    with:
+      recipe: ${{ matrix.recipe }}
+      cosign_private_key: ${{ secrets.SIGNING_SECRET }}
+      registry_token: ${{ github.token }}
+      pr_event_number: ${{ github.event.number }}
+      maximize_build_space: true
