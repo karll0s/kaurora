@@ -38,8 +38,7 @@ Grave no pendrive com o Fedora Media Writer e instale pelo Anaconda
 - Papirus-Dark, cursor Bibata Original Classic Right, Konsole padrão
 - TLP automático (sem tuned/ppd), zram 50% da RAM
 - Snapshots Btrfs semanais da home + scrub mensal, Btrfs Assistant
-- Firefox Flatpak como navegador padrão (sem o RPM do Aurora), Handy (ditado offline), kitty, Stacer, QEMU/KVM + libvirt
-- FirefoxPWA (CLI; a extensão não detecta o nativo dentro do Firefox Flatpak)
+- Firefox RPM do Aurora + FirefoxPWA, Handy (ditado offline), kitty, Stacer, QEMU/KVM + libvirt
 - Tailscale + SSH, fastfetch com logo braille
 - Identidade kaurora: splash Plasma, Plymouth BGRT, paleta própria, wallpapers
 - chezmoi opcional para dotfiles

@@ -41,7 +41,6 @@ modules:
         - power-profiles-daemon # substituido pelo TLP
         - tuned # Aurora/Fedora usa tuned + tuned-ppd; sai tambem
         - tuned-ppd
-        - firefox # navegador vai de Flatpak (org.mozilla.firefox)
 
   - type: fonts
     fonts:
@@ -50,16 +49,13 @@ modules:
 
   # Aplicativos Flatpak instalados automaticamente no primeiro boot
   # e mantidos pela configuração da imagem.
-  # System Settings, Bazaar, DistroShelf e Dolphin já vêm no Aurora,
-  # por isso não são duplicados aqui. O Firefox RPM sai e entra o Flatpak.
-  # Atenção: a extensão do PWAsForFirefox não detecta o programa nativo
-  # dentro do Firefox Flatpak (sandbox/native messaging); o CLI continua.
+  # System Settings, Bazaar, DistroShelf, Dolphin e Firefox (RPM, p/ o
+  # PWAsForFirefox funcionar) já vêm no Aurora, não são duplicados aqui.
   - type: default-flatpaks
     configurations:
       - notify: true
         scope: system
         install:
-          - org.mozilla.firefox # Firefox (navegador padrão)
           - com.rtosta.zapzap # ZapZap
           - com.spotify.Client # Spotify
           - com.visualstudio.code # Visual Studio Code
