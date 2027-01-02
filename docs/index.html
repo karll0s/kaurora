@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="escuro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kaurora — meu sistema pessoal</title>
+<meta name="description" content="kaurora é meu sistema pessoal: uma imagem atômica e imutável com KDE, construída sobre o Aurora (Universal Blue) com o BlueBuild.">
+<meta name="theme-color" content="#060A14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23060A14'/%3E%3Cg fill='%232DD4BF'%3E%3Ccircle cx='50' cy='50' r='26'/%3E%3C/g%3E%3Ccircle cx='50' cy='50' r='11' fill='%23060A14'/%3E%3C/svg%3E">
+<script>
+  // Anti-flash: aplica o tema salvo (ou o do sistema) antes do CSS pintar.
+  (function () {
+    try {
+      var salvo = localStorage.getItem("kaurora-tema");
+      var tema = salvo || (window.matchMedia("(prefers-color-scheme: light)").matches ? "claro" : "escuro");
+      document.documentElement.setAttribute("data-tema", tema);
+    } catch (e) { /* mantém o escuro padrão */ }
+  })();
+</script>
+<style>
+  :root, :root[data-tema="escuro"] {
+    --fundo: #060A14;
+    --superficie: #0A1226;
+    --superficie-2: #0B1A33;
+    --borda: #1C2B4A;
+    --teal: #2DD4BF;
+    --teal-claro: #5EEAD4;
+    --roxo: #7C5CFF;
+    --texto: #E6EDF3;
+    --texto-2: #9FB3C8;
+    --texto-3: #7D93AD;
+    --codigo-fundo: #04070F;
+    --sombra: 0 18px 50px rgba(0, 0, 0, .45);
+  }
+  :root[data-tema="claro"] {
+    --fundo: #EEF2F5;
+    --superficie: #F8FAFC;
+    --superficie-2: #E2EAF0;
+    --borda: #D8E2EA;
+    --teal: #0F766E;
+    --teal-claro: #0B5F58;
+    --roxo: #6D4BD8;
+    --texto: #0A1226;
+    --texto-2: #46586B;
+    --texto-3: #5B6B7C;
+    --codigo-fundo: #0A1226;
+    --sombra: 0 18px 50px rgba(10, 18, 38, .14);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: Inter, "Noto Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Transição suave de tema, só depois da primeira pintura (sem flash). */
+  html.pronto body, html.pronto header, html.pronto .card, html.pronto .camada,
+  html.pronto table, html.pronto .botao, html.pronto a, html.pronto .codigo {
+    transition: background-color .45s ease, color .45s ease, border-color .45s ease;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    html.pronto body, html.pronto header, html.pronto .card, html.pronto .camada,
+    html.pronto table, html.pronto .botao, html.pronto a, html.pronto .codigo { transition: none; }
+  }
+  a { color: var(--teal); text-decoration: none; }
+  a:hover { color: var(--teal-claro); text-decoration: underline; }
+  :focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; border-radius: 4px; }
+  code, pre, .mono { font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .skip-link {
+    position: absolute; left: 1rem; top: -4rem; z-index: 50;
+    background: var(--teal); color: #04211C; padding: .5rem 1rem; border-radius: 0 0 8px 8px; font-weight: 700;
+  }
+  .skip-link:focus { top: 0; color: #04211C; }
+  .container { width: min(1060px, 100% - 2.5rem); margin-inline: auto; }
+
+  header {
+    position: sticky; top: 0; z-index: 40;
+    background: color-mix(in srgb, var(--fundo) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--borda);
+  }
+  .header-inner { display: flex; align-items: center; gap: 1rem; padding: .8rem 0; }
+  .logo { display: inline-flex; align-items: center; gap: .55rem; color: var(--texto); font-weight: 800; font-size: 1.15rem; letter-spacing: -.02em; }
+  .logo:hover { color: var(--texto); text-decoration: none; }
+  .logo svg { width: 30px; height: 30px; flex: none; }
+  nav { margin-left: auto; display: none; gap: 1.4rem; font-size: .95rem; }
+  nav a { color: var(--texto-2); }
+  nav a:hover { color: var(--teal); text-decoration: none; }
+  @media (min-width: 760px) { nav { display: flex; } }
+  .tema-btn {
+    margin-left: auto; cursor: pointer;
+    background: var(--superficie); color: var(--texto);
+    border: 1px solid var(--borda); border-radius: 999px;
+    padding: .42rem .9rem; font: inherit; font-size: .9rem;
+  }
+  @media (min-width: 760px) { .tema-btn { margin-left: 0; } }
+  .tema-btn:hover { border-color: var(--teal); color: var(--teal); }
+
+  .hero { position: relative; overflow: hidden; padding: 4.5rem 0 3.5rem; text-align: center; }
+  .hero::before {
+    content: ""; position: absolute; inset: -40% -20% auto; height: 560px; pointer-events: none;
+    background:
+      radial-gradient(420px 240px at 30% 30%, color-mix(in srgb, var(--teal) 26%, transparent), transparent 70%),
+      radial-gradient(420px 240px at 72% 22%, color-mix(in srgb, var(--roxo) 24%, transparent), transparent 70%);
+    filter: blur(10px);
+  }
+  .hero > * { position: relative; }
+  .hero .engrenagem { width: 92px; height: 92px; margin: 0 auto 1.2rem; display: block; }
+  .eyebrow { font-family: "JetBrainsMono Nerd Font", ui-monospace, monospace; color: var(--teal); font-size: .92rem; margin: 0 0 .6rem; }
+  h1 { font-size: clamp(2.8rem, 9vw, 4.6rem); line-height: 1.02; margin: 0 0 1rem; letter-spacing: -.035em; }
+  h1 .ponto { color: var(--teal); }
+  .hero p.lead { max-width: 44rem; margin: 0 auto 2rem; color: var(--texto-2); font-size: clamp(1.05rem, 2.6vw, 1.25rem); }
+  .hero-acoes { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; }
+  .botao {
+    display: inline-block; padding: .72rem 1.35rem; border-radius: 999px;
+    border: 1px solid var(--borda); color: var(--texto); background: transparent; font-weight: 650;
+  }
+  .botao:hover { border-color: var(--teal); color: var(--teal); text-decoration: none; }
+  .botao.primario { background: var(--teal); border-color: var(--teal); color: #04211C; }
+  .botao.primario:hover { background: var(--teal-claro); color: #04211C; }
+  :root[data-tema="claro"] .botao.primario { color: #FFFFFF; }
+  :root[data-tema="claro"] .botao.primario:hover { color: #FFFFFF; }
+
+  section { padding: 2.8rem 0; }
+  h2 { font-size: clamp(1.6rem, 4.5vw, 2.1rem); letter-spacing: -.025em; margin: 0 0 .7rem; }
+  h2 .num { color: var(--teal); font-family: "JetBrainsMono Nerd Font", ui-monospace, monospace; font-size: .62em; vertical-align: .35em; margin-right: .5rem; }
+  .secao-intro { color: var(--texto-2); max-width: 46rem; margin: 0 0 1.8rem; }
+  h3 { margin: 2rem 0 .6rem; font-size: 1.12rem; }
+
+  .grade { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+  @media (min-width: 700px) { .grade { grid-template-columns: repeat(3, 1fr); } .grade.dois { grid-template-columns: repeat(2, 1fr); } }
+  .card { background: var(--superficie); border: 1px solid var(--borda); border-radius: 16px; padding: 1.3rem 1.35rem; }
+  .card h3 { margin: 0 0 .5rem; font-size: 1.05rem; }
+  .card p { margin: 0; color: var(--texto-2); font-size: .97rem; }
+  .card .tag { color: var(--teal); font-family: "JetBrainsMono Nerd Font", ui-monospace, monospace; font-size: .82rem; display: block; margin-bottom: .55rem; }
+
+  .tabela-wrap { overflow-x: auto; border: 1px solid var(--borda); border-radius: 16px; }
+  table { width: 100%; border-collapse: collapse; background: var(--superficie); font-size: .95rem; min-width: 560px; }
+  th, td { text-align: left; padding: .8rem 1rem; border-bottom: 1px solid var(--borda); }
+  th { color: var(--texto-3); font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; }
+  tr:last-child td { border-bottom: 0; }
+  td code { color: var(--teal); font-size: .88em; word-break: break-all; }
+  .minha { color: var(--roxo); font-weight: 700; font-size: .85em; white-space: nowrap; }
+
+  .camadas { display: grid; gap: .7rem; }
+  .camada {
+    display: grid; gap: .25rem 1.2rem; padding: 1.05rem 1.25rem;
+    background: var(--superficie); border: 1px solid var(--borda); border-left: 3px solid var(--teal); border-radius: 12px;
+  }
+  @media (min-width: 700px) { .camada { grid-template-columns: 15rem 1fr; align-items: baseline; } }
+  .camada:nth-child(2) { border-left-color: var(--roxo); }
+  .camada:nth-child(4) { border-left-color: var(--roxo); }
+  .camada strong { font-size: 1rem; }
+  .camada strong code { color: var(--teal); font-size: .86em; }
+  .camada p { margin: 0; color: var(--texto-2); font-size: .97rem; }
+  .seta { text-align: center; color: var(--texto-3); line-height: 1; }
+
+  ul.lista { margin: 0; padding-left: 1.2rem; color: var(--texto-2); }
+  ul.lista li { margin: .45rem 0; }
+  ul.lista strong { color: var(--texto); }
+  ul.lista code { color: var(--teal); font-size: .9em; }
+
+  .codigo { position: relative; background: var(--codigo-fundo); border: 1px solid var(--borda); border-radius: 14px; margin: 1rem 0; box-shadow: var(--sombra); }
+  .codigo pre { margin: 0; padding: 1.1rem 1.25rem; overflow-x: auto; color: #E6EDF3; font-size: .92rem; line-height: 1.7; }
+  .codigo .comentario { color: #7D93AD; }
+  .copiar {
+    position: absolute; top: .6rem; right: .6rem; cursor: pointer;
+    background: #0B1A33; color: #9FB3C8; border: 1px solid #1C2B4A; border-radius: 8px;
+    padding: .32rem .7rem; font: inherit; font-size: .82rem;
+  }
+  .copiar:hover { color: #2DD4BF; border-color: #2DD4BF; }
+
+  .aviso {
+    border: 1px solid color-mix(in srgb, var(--roxo) 55%, var(--borda));
+    background: color-mix(in srgb, var(--roxo) 9%, var(--superficie));
+    border-radius: 16px; padding: 1.3rem 1.4rem;
+  }
+  .aviso h3 { margin-top: 0; }
+  .aviso ul { margin: 0; padding-left: 1.2rem; color: var(--texto-2); }
+  .aviso li { margin: .5rem 0; }
+  .aviso strong { color: var(--texto); }
+  .aviso code { color: var(--teal); font-size: .9em; }
+
+  footer { border-top: 1px solid var(--borda); padding: 2.4rem 0 3rem; color: var(--texto-3); font-size: .95rem; }
+  footer .links { display: flex; flex-wrap: wrap; gap: 1.3rem; margin-bottom: 1rem; }
+  footer a { color: var(--texto-2); }
+  footer a:hover { color: var(--teal); }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+<header>
+  <div class="container header-inner">
+    <a class="logo" href="#" aria-label="kaurora — voltar ao topo">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><g fill="#2DD4BF"><rect x="44" y="4" width="12" height="20" rx="4"/><rect x="44" y="4" width="12" height="20" rx="4" transform="rotate(45 50 50)"/><rect x="44" y="4" width="12" height="20" rx="4" transform="rotate(90 50 50)"/><rect x="44" y="4" width="12" height="20" rx="4" transform="rotate(135 50 50)"/><rect x="44" y="4" width="12" height="20" rx="4" transform="rotate(180 50 50)"/><rect x="44" y="4" width="12" height="20" rx="4" transform="rotate(225 50 50)"/><rect x="44" y="4" width="12" height="20" rx="4" transform="rotate(270 50 50)"/><rect x="44" y="4" width="12" height="20" rx="4" transform="rotate(315 50 50)"/><circle cx="50" cy="50" r="27"/></g><circle cx="50" cy="50" r="12" fill="#060A14"/></svg>
+      kaurora
+    </a>
+    <nav aria-label="Seções">
+      <a href="#o-que-e">O que é</a>
+      <a href="#variantes">Variantes</a>
+      <a href="#arquitetura">Arquitetura</a>
+      <a href="#instalacao">Instalação</a>
+      <a href="#limitacoes">Limitações</a>
+    </nav>
+    <button class="tema-btn" id="tema-btn" type="button" aria-label="Alternar tema claro e escuro">☀ Claro</button>
+  </div>
+</header>
+
+<main id="conteudo">
+  <div class="hero">
+    <div class="container">
+      <svg class="engrenagem" viewBox="0 0 100 100" aria-hidden="true"><g fill="#2DD4BF"><rect x="44" y="4" width="12" height="20" rx="4"/><rect x="44" y="4" width="12" height="20" rx="4" transform="rotate(45 50 50)"/><rect x="44" y="4" width="12" height="20" rx="4" transform="rotate(90 50 50)"/><rect x="44" y="4" width="12" height="20" rx="4" transform="rotate(135 50 50)"/><rect x="44" y="4" width="12" height="20" rx="4" transform="rotate(180 50 50)"/><rect x="44" y="4" width="12" height="20" rx="4" transform="rotate(225 50 50)"/><rect x="44" y="4" width="12" height="20" rx="4" transform="rotate(270 50 50)"/><rect x="44" y="4" width="12" height="20" rx="4" transform="rotate(315 50 50)"/><circle cx="50" cy="50" r="27"/></g><circle cx="50" cy="50" r="12" fill="#060A14"/></svg>
+      <p class="eyebrow">~/meu-sistema</p>
+      <h1>kaurora<span class="ponto">.</span></h1>
+      <p class="lead">Meu sistema pessoal: uma imagem atômica e imutável com KDE, construída sobre o Aurora (Universal Blue) com o BlueBuild. Eu descrevo o sistema em receitas e módulos, o CI constrói as imagens e eu só faço <code>bootc switch</code> para a imagem pronta.</p>
+      <div class="hero-acoes">
+        <a class="botao primario" href="#instalacao">Como instalar</a>
+        <a class="botao" href="https://github.com/karll0s/kaurora">Ver o código</a>
+        <a class="botao" href="https://karll0s.github.io/karllos.log/posts/kaurora-meu-sistema-linux/">Ler o post</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="o-que-e">
+    <div class="container">
+      <h2><span class="num">01</span>O que é</h2>
+      <p class="secao-intro">Em vez de instalar e configurar tudo na mão a cada máquina, meu sistema inteiro é uma imagem versionada neste repositório. Atualização é trocar de imagem; se algo quebrar, volto para a anterior com um comando.</p>
+      <div class="grade">
+        <div class="card">
+          <span class="tag">atômico</span>
+          <h3>Atualiza trocando a imagem</h3>
+          <p>O sistema é uma imagem só, construída no CI e publicada no GHCR. Nada de pacote solto quebrando no meio do caminho: ou a imagem nova entra inteira, ou não entra.</p>
+        </div>
+        <div class="card">
+          <span class="tag">imutável</span>
+          <h3>Rollback com um comando</h3>
+          <p>A imagem anterior fica guardada no disco. Se uma atualização der problema, <code>bootc rollback</code> e um reboot me devolvem o sistema de ontem.</p>
+        </div>
+        <div class="card">
+          <span class="tag">kde</span>
+          <h3>Minha cara, do boot ao desktop</h3>
+          <p>Plasma com identidade própria: splash, Plymouth, wallpapers, paleta navy/teal, Papirus-Dark e cursor Bibata. Tudo descrito no repositório, nada ajustado na mão.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="variantes">
+    <div class="container">
+      <h2><span class="num">02</span>Variantes</h2>
+      <p class="secao-intro">Seis imagens, publicadas no GHCR a cada build verde. Três canais do Aurora — <strong>stable</strong>, <strong>latest</strong> e <strong>DX</strong> (a variante de desenvolvimento, com mais ferramentas) — em versão genérica e na versão do meu ThinkPad.</p>
+      <div class="tabela-wrap">
+        <table>
+          <thead><tr><th>Imagem</th><th>Base</th><th>Host</th></tr></thead>
+          <tbody>
+            <tr><td><code>ghcr.io/karll0s/kaurora</code></td><td>Aurora stable</td><td>genérico</td></tr>
+            <tr><td><code>ghcr.io/karll0s/kaurora-latest</code></td><td>Aurora latest</td><td>genérico</td></tr>
+            <tr><td><code>ghcr.io/karll0s/kaurora-dx</code></td><td>Aurora DX</td><td>genérico</td></tr>
+            <tr><td><code>ghcr.io/karll0s/kaurora-thinkpad</code></td><td>Aurora stable</td><td>ThinkPad T14 Gen 2i <span class="minha">· a que eu uso</span></td></tr>
+            <tr><td><code>ghcr.io/karll0s/kaurora-thinkpad-latest</code></td><td>Aurora latest</td><td>ThinkPad T14 Gen 2i</td></tr>
+            <tr><td><code>ghcr.io/karll0s/kaurora-thinkpad-dx</code></td><td>Aurora DX</td><td>ThinkPad T14 Gen 2i</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="secao-intro" style="margin-top:1.2rem">Sendo honesto: o ThinkPad T14 Gen 2i é o único hardware onde rodo o kaurora de verdade, e ele ainda está em teste no meu notebook. As variantes genéricas buildam e publicam, mas não foram testadas por mim em outra máquina.</p>
+    </div>
+  </section>
+
+  <section id="arquitetura">
+    <div class="container">
+      <h2><span class="num">03</span>Arquitetura em camadas</h2>
+      <p class="secao-intro">Cada variante é uma pilha de camadas — eu mudo uma sem tocar nas outras, e tudo fica num só lugar, organizado e documentado.</p>
+      <div class="camadas">
+        <div class="camada">
+          <strong>1 · Base / canal <code>recipes/</code></strong>
+          <p>De qual Aurora a imagem parte: stable, latest ou DX.</p>
+        </div>
+        <div class="seta" aria-hidden="true">↓</div>
+        <div class="camada">
+          <strong>2 · Comum <code>modules/common.yml</code></strong>
+          <p>Tudo que é igual em qualquer máquina minha: apps, identidade visual, TLP, zram, snapshots, splash e Plymouth.</p>
+        </div>
+        <div class="seta" aria-hidden="true">↓</div>
+        <div class="camada">
+          <strong>3 · Host <code>modules/hosts/</code></strong>
+          <p>O que depende do hardware. Hoje só existe o módulo do meu ThinkPad (thermald, intel-media-driver, fprintd, PlasmaVantage); as genéricas não incluem camada de host.</p>
+        </div>
+        <div class="seta" aria-hidden="true">↓</div>
+        <div class="camada">
+          <strong>4 · Perfil / dotfiles</strong>
+          <p>Minhas configurações pessoais: <code>/etc/skel</code> por padrão, chezmoi opcional se eu quiser. Conjuntos ligáveis (gaming, minimal) são ideia futura — ainda não existem.</p>
+        </div>
+      </div>
+
+      <h3>O que vem na imagem</h3>
+      <div class="grade dois">
+        <div class="card">
+          <h3>Apps e desktop</h3>
+          <p>Flatpaks padrão (ZapZap, Spotify, VS Code, Steam, OBS, Obsidian…), Firefox RPM do Aurora com FirefoxPWA, Handy para ditado offline, kitty, Stacer e QEMU/KVM com libvirt.</p>
+        </div>
+        <div class="card">
+          <h3>Terminal e fontes</h3>
+          <p>zsh com Oh My Zsh e Powerlevel10k, JetBrainsMono Nerd Font no sistema todo e fastfetch com a logo em braille.</p>
+        </div>
+        <div class="card">
+          <h3>Energia e memória</h3>
+          <p>TLP automático (sem tuned/ppd) e zram de 50% da RAM. Sem swap em disco — hibernar não é uma opção nesta configuração.</p>
+        </div>
+        <div class="card">
+          <h3>Dados protegidos</h3>
+          <p>Meus dados ficam fora da imagem: snapshots Btrfs semanais da home (mantenho os 4 últimos), scrub mensal e Btrfs Assistant. Tailscale e SSH vêm na imagem.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="instalacao">
+    <div class="container">
+      <h2><span class="num">04</span>Instalação</h2>
+      <p class="secao-intro">Num sistema atômico compatível (Aurora/Universal Blue), é só trocar para a imagem que quiser — no meu caso, a do ThinkPad:</p>
+      <div class="codigo">
+        <button class="copiar" type="button" data-copiar="cmd-switch">Copiar</button>
+        <pre id="cmd-switch">sudo bootc switch --transport registry ghcr.io/karll0s/kaurora-thinkpad:latest
+sudo reboot</pre>
+      </div>
+
+      <h3>ISO instalável</h3>
+      <p class="secao-intro">Já no kaurora, a CLI do BlueBuild vem na imagem:</p>
+      <div class="codigo">
+        <button class="copiar" type="button" data-copiar="cmd-iso">Copiar</button>
+        <pre id="cmd-iso">sudo bluebuild generate-iso --iso-name kaurora.iso image ghcr.io/karll0s/kaurora-thinkpad:latest</pre>
+      </div>
+      <p class="secao-intro">Em qualquer outro Linux, sem switch antes:</p>
+      <div class="codigo">
+        <button class="copiar" type="button" data-copiar="cmd-iso2">Copiar</button>
+        <pre id="cmd-iso2">bash &lt;(curl -s https://raw.githubusercontent.com/blue-build/cli/main/install.sh)
+sudo bluebuild generate-iso --iso-name kaurora.iso image ghcr.io/karll0s/kaurora-thinkpad:latest</pre>
+      </div>
+      <p class="secao-intro">Grave no pendrive com o Fedora Media Writer e instale pelo Anaconda (particionamento manual liberado; layout padrão: EFI + /boot ext4 + Btrfs).</p>
+
+      <h3>Pós-instalação (conta existente, uma vez)</h3>
+      <div class="codigo">
+        <button class="copiar" type="button" data-copiar="cmd-pos">Copiar</button>
+        <pre id="cmd-pos">chsh -s /usr/bin/zsh
+cp /etc/skel/.zshrc ~/.zshrc
+cp -r /etc/skel/.config/fastfetch ~/.config/
+sudo usermod -aG libvirt "$USER"</pre>
+      </div>
+    </div>
+  </section>
+
+  <section id="manutencao">
+    <div class="container">
+      <h2><span class="num">05</span>Manutenção e rollback</h2>
+      <p class="secao-intro">Como o sistema é uma imagem, manutenção é trocar de imagem:</p>
+      <div class="codigo">
+        <button class="copiar" type="button" data-copiar="cmd-manutencao">Copiar</button>
+        <pre id="cmd-manutencao"><span class="comentario"># atualizar para o build mais recente da variante atual</span>
+sudo bootc upgrade
+sudo reboot
+
+<span class="comentario"># voltar para a imagem anterior (se uma atualização quebrar algo)</span>
+sudo bootc rollback
+sudo reboot
+
+<span class="comentario"># ver em qual imagem estou e qual é a anterior</span>
+sudo bootc status</pre>
+      </div>
+      <p class="secao-intro">Trocar de variante é o mesmo <code>bootc switch</code> da instalação, apontando para outra imagem da tabela. E a home segue protegida pelos snapshots semanais, independente da imagem.</p>
+    </div>
+  </section>
+
+  <section id="limitacoes">
+    <div class="container">
+      <h2><span class="num">06</span>Limitações, sem maquiagem</h2>
+      <p class="secao-intro">É meu sistema pessoal, em construção. Antes de pensar em usar, saiba onde ele está:</p>
+      <div class="aviso">
+        <ul>
+          <li><strong>Imagens sem assinatura:</strong> o build roda com <code>--no-sign</code>; a assinatura com Cosign está adiada até eu gerar meu par de chaves. Hoje você confia no GHCR e no repositório, sem verificação criptográfica da imagem.</li>
+          <li><strong>Teste em andamento:</strong> rodo o kaurora no meu ThinkPad T14 Gen 2i e ainda estou validando o uso diário (boot, splash, Plymouth, energia). Espere arestas.</li>
+          <li><strong>Um host só:</strong> só o ThinkPad tem módulo e teste reais.</li>
+          <li><strong>Sem hibernação:</strong> uso zram sem swap em disco.</li>
+          <li><strong>Perfis ainda não existem:</strong> gaming/minimal são planos, não recursos.</li>
+        </ul>
+      </div>
+      <p class="secao-intro" style="margin-top:1.4rem">No meu roadmap: terminar a validação no ThinkPad, assinar as imagens com Cosign, confirmar Tailscale + SSH no notebook, perfis ligáveis e testes automatizados das variantes. Meu sistema é software livre sob a GPL-3.0.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="links">
+      <a href="https://github.com/karll0s/kaurora">Repositório no GitHub</a>
+      <a href="https://karll0s.github.io/karllos.log/posts/kaurora-meu-sistema-linux/">Post no karllos.log</a>
+      <a href="https://karll0s.github.io/">karllos.dev</a>
+      <a href="https://karll0s.github.io/karllos.log/">karllos.log</a>
+    </div>
+    <p>kaurora — meu sistema pessoal, construído sobre o Aurora (Universal Blue) com o BlueBuild. GPL-3.0.</p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var raiz = document.documentElement;
+    var btn = document.getElementById("tema-btn");
+    function rotulo() {
+      btn.textContent = raiz.getAttribute("data-tema") === "claro" ? "☾ Escuro" : "☀ Claro";
+    }
+    rotulo();
+    // Liga a transição só depois da primeira pintura.
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { raiz.classList.add("pronto"); });
+    });
+    btn.addEventListener("click", function () {
+      var novo = raiz.getAttribute("data-tema") === "claro" ? "escuro" : "claro";
+      raiz.setAttribute("data-tema", novo);
+      try { localStorage.setItem("kaurora-tema", novo); } catch (e) {}
+      rotulo();
+    });
+
+    document.querySelectorAll("[data-copiar]").forEach(function (botao) {
+      botao.addEventListener("click", function () {
+        var alvo = document.getElementById(botao.getAttribute("data-copiar"));
+        if (!alvo) return;
+        // Copia só os comandos, sem as linhas de comentário.
+        var texto = alvo.textContent.split("\n")
+          .filter(function (linha) { return linha.trim().charAt(0) !== "#"; })
+          .join("\n").trim();
+        function feito() {
+          botao.textContent = "Copiado ✓";
+          setTimeout(function () { botao.textContent = "Copiar"; }, 1800);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(texto).then(feito).catch(function () {});
+        } else {
+          var area = document.createElement("textarea");
+          area.value = texto;
+          document.body.appendChild(area);
+          area.select();
+          try { document.execCommand("copy"); feito(); } catch (e) {}
+          area.remove();
+        }
+      });
+    });
+  })();
+</script>
+</body>
+</html>
