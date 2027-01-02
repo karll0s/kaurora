@@ -6,7 +6,7 @@
 <title>kaurora — meu sistema pessoal</title>
 <meta name="description" content="kaurora é meu sistema pessoal: uma imagem atômica e imutável com KDE, construída sobre o Aurora (Universal Blue) com o BlueBuild.">
 <meta name="theme-color" content="#060A14">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23060A14'/%3E%3Cg fill='%232DD4BF'%3E%3Ccircle cx='50' cy='50' r='26'/%3E%3C/g%3E%3Ccircle cx='50' cy='50' r='11' fill='%23060A14'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="https://raw.githubusercontent.com/karll0s/kaurora/main/assets/logo/logo-teal.png">
 <script>
   // Anti-flash: aplica o tema salvo (ou o do sistema) antes do CSS pintar.
   (function () {
@@ -86,7 +86,7 @@
   .header-inner { display: flex; align-items: center; gap: 1rem; padding: .8rem 0; }
   .logo { display: inline-flex; align-items: center; gap: .55rem; color: var(--texto); font-weight: 800; font-size: 1.15rem; letter-spacing: -.02em; }
   .logo:hover { color: var(--texto); text-decoration: none; }
-  .logo svg { width: 30px; height: 30px; flex: none; }
+  .logo img { width: 30px; height: 30px; flex: none; }
   nav { margin-left: auto; display: none; gap: 1.4rem; font-size: .95rem; }
   nav a { color: var(--texto-2); }
   nav a:hover { color: var(--teal); text-decoration: none; }
@@ -197,7 +197,7 @@
 <header>
   <div class="container header-inner">
     <a class="logo" href="#" aria-label="kaurora — voltar ao topo">
-      <svg viewBox="0 0 100 100" aria-hidden="true"><g fill="#2DD4BF"><rect x="44" y="4" width="12" height="20" rx="4"/><rect x="44" y="4" width="12" height="20" rx="4" transform="rotate(45 50 50)"/><rect x="44" y="4" width="12" height="20" rx="4" transform="rotate(90 50 50)"/><rect x="44" y="4" width="12" height="20" rx="4" transform="rotate(135 50 50)"/><rect x="44" y="4" width="12" height="20" rx="4" transform="rotate(180 50 50)"/><rect x="44" y="4" width="12" height="20" rx="4" transform="rotate(225 50 50)"/><rect x="44" y="4" width="12" height="20" rx="4" transform="rotate(270 50 50)"/><rect x="44" y="4" width="12" height="20" rx="4" transform="rotate(315 50 50)"/><circle cx="50" cy="50" r="27"/></g><circle cx="50" cy="50" r="12" fill="#060A14"/></svg>
+      <img src="https://raw.githubusercontent.com/karll0s/kaurora/main/assets/logo/logo-teal.png" alt="" width="30" height="30">
       kaurora
     </a>
     <nav aria-label="Seções">
@@ -214,7 +214,7 @@
 <main id="conteudo">
   <div class="hero">
     <div class="container">
-      <svg class="engrenagem" viewBox="0 0 100 100" aria-hidden="true"><g fill="#2DD4BF"><rect x="44" y="4" width="12" height="20" rx="4"/><rect x="44" y="4" width="12" height="20" rx="4" transform="rotate(45 50 50)"/><rect x="44" y="4" width="12" height="20" rx="4" transform="rotate(90 50 50)"/><rect x="44" y="4" width="12" height="20" rx="4" transform="rotate(135 50 50)"/><rect x="44" y="4" width="12" height="20" rx="4" transform="rotate(180 50 50)"/><rect x="44" y="4" width="12" height="20" rx="4" transform="rotate(225 50 50)"/><rect x="44" y="4" width="12" height="20" rx="4" transform="rotate(270 50 50)"/><rect x="44" y="4" width="12" height="20" rx="4" transform="rotate(315 50 50)"/><circle cx="50" cy="50" r="27"/></g><circle cx="50" cy="50" r="12" fill="#060A14"/></svg>
+      <img class="engrenagem" src="https://raw.githubusercontent.com/karll0s/kaurora/main/assets/logo/logo-teal.png" alt="Logo do kaurora" width="92" height="92">
       <p class="eyebrow">~/meu-sistema</p>
       <h1>kaurora<span class="ponto">.</span></h1>
       <p class="lead">Meu sistema pessoal: uma imagem atômica e imutável com KDE, construída sobre o Aurora (Universal Blue) com o BlueBuild. Eu descrevo o sistema em receitas e módulos, o CI constrói as imagens e eu só faço <code>bootc switch</code> para a imagem pronta.</p>
