@@ -1,6 +1,6 @@
 <p align="center"><img src="assets/wordmark.png" alt="kaurora" width="420"></p>
 
-Sistema pessoal sobre [Aurora](https://getaurora.dev) (Universal Blue),
+Sistema pessoal do Karllos sobre [Aurora](https://getaurora.dev) (Universal Blue),
 buildado com [BlueBuild](https://blue-build.org). Tudo empilhável:
 canal + common + host + perfil.
 
@@ -38,7 +38,8 @@ Grave no pendrive com o Fedora Media Writer e instale pelo Anaconda
 - Papirus-Dark, cursor Bibata Original Classic Right, Konsole padrão
 - TLP automático (sem tuned/ppd), zram 50% da RAM
 - Snapshots Btrfs semanais da home + scrub mensal, Btrfs Assistant
-- Handy (ditado offline), FirefoxPWA, kitty, Stacer, QEMU/KVM + libvirt
+- Firefox Flatpak como navegador padrão (sem o RPM do Aurora), Handy (ditado offline), kitty, Stacer, QEMU/KVM + libvirt
+- FirefoxPWA (CLI; a extensão não detecta o nativo dentro do Firefox Flatpak)
 - Tailscale + SSH, fastfetch com logo braille
 - Identidade kaurora: splash Plasma, Plymouth BGRT, paleta própria, wallpapers
 - chezmoi opcional para dotfiles
@@ -47,11 +48,12 @@ Grave no pendrive com o Fedora Media Writer e instale pelo Anaconda
 ```
 recipes/          uma por variante (canal + host)
 modules/
-  common.yml      compartilhado por todas as variantes
-  hosts/          hardware específico (hoje: thinkpad-t14.yml)
+  common.yml      compartilhado por todas
+  hosts/          hardware específico
+  profiles/       perfis opcionais (futuro)
 files/system/     vai para / na imagem (skel, temas, configs)
 files/scripts/    identidade, splash, wallpaper
-dotfiles/         fonte editável (zsh, kde, fastfetch + formato chezmoi)
+dotfiles/         fonte editável (+ formato chezmoi)
 docs/             arquitetura, paleta, roadmap, pendências
 ```
 
