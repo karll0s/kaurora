@@ -1,6 +1,10 @@
 # Ajustes especificos ThinkPad T14 Gen 2i
 modules:
   - type: dnf
+    repos:
+      # intel-media-driver vem do RPM Fusion (não está nos repos Fedora)
+      nonfree: rpmfusion
+      cleanup: true
     install:
       packages:
         - thermald
