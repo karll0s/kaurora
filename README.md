@@ -1,7 +1,5 @@
 <p align="center"><img src="assets/wordmark.png" alt="kaurora" width="420"></p>
 
-![licença](https://img.shields.io/badge/licença-GPL--3.0-0A1226?style=flat-square&labelColor=060A14&color=2DD4BF) ![base](https://img.shields.io/badge/base-Aurora%20·%20Universal%20Blue-0A1226?style=flat-square&labelColor=060A14&color=2DD4BF) ![desktop](https://img.shields.io/badge/desktop-KDE-0A1226?style=flat-square&labelColor=060A14&color=2DD4BF)
-
 Meu sistema pessoal sobre [Aurora](https://getaurora.dev) (Universal Blue),
 buildado com [BlueBuild](https://blue-build.org). Tudo empilhável:
 canal + common + host + perfil.
