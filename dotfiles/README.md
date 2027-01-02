@@ -1,6 +1,6 @@
 # Dotfiles
 
-Configs pessoais do Karllos, fonte editável. A imagem copia o necessário pro `/etc/skel` (contas novas já nascem configuradas).
+Minhas configs pessoais, fonte editável. A imagem copia o necessário pro `/etc/skel` (contas novas já nascem configuradas).
 
 - `zsh/.zshrc` — Oh My Zsh + Powerlevel10k + plugins
 - `fastfetch/config.jsonc` — fastfetch com logo kaurora em braille
