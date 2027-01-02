@@ -17,4 +17,4 @@ modules:
         - thermald.service
   - type: script
     snippets:
-      - git clone --depth 1 https://gitlab.com/Scias/plasmavantage /tmp/plasmavantage && cp -r /tmp/plasmavantage/package /usr/share/plasma/plasmoids/org.kde.plasmavantage || true
+      - git clone https://gitlab.com/Scias/plasmavantage /tmp/plasmavantage && git -C /tmp/plasmavantage checkout --quiet 101f9b377ec6eef2ccd0da7a5aaf42558bf9466d && cp -r /tmp/plasmavantage/package /usr/share/plasma/plasmoids/org.kde.plasmavantage || true

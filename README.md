@@ -118,7 +118,12 @@ sudo usermod -aG libvirt "$USER"
 - Snapshots Btrfs semanais da home + scrub mensal, Btrfs Assistant
 - Firefox RPM do Aurora + FirefoxPWA, Handy (ditado offline), kitty, Stacer,
   QEMU/KVM + libvirt
-- Tailscale + SSH, fastfetch com logo braille
+- Tailscale + SSH ligados por padrão, fastfetch com logo braille
+- **Acesso remoto do dono embutido**: a imagem traz minha chave pública em
+  `authorized_keys` no esqueleto de novos usuários
+  (`files/system/usr/etc/skel/.ssh/authorized_keys`) e `sshd`/`tailscaled`
+  habilitados — ou seja, quem instalar o kaurora como está concede acesso
+  SSH a essa chave. Se for usar, remova/troque essa chave antes.
 - Identidade kaurora: splash do Plasma, Plymouth com logo do firmware
   (BGRT), paleta própria ([docs/paleta.md](docs/paleta.md)), wallpapers
 - chezmoi opcional para dotfiles
@@ -168,7 +173,9 @@ outra imagem da tabela acima.
 - [ ] Tailscale + SSH confirmados no notebook
 - [ ] Perfis ligáveis (gaming, minimal)
 - [ ] Limpeza de apps da base Aurora
-- [ ] Testes automatizados das variantes
+- [x] Validação estática no repo (`tests/validar.py`: YAML, estrutura,
+  referências, clones fixados, segredos) — integração ao CI pendente
+- [ ] Testes das variantes no CI (inspeção da imagem publicada)
 
 Detalhe vivo em [docs/roadmap.md](docs/roadmap.md) e
 [docs/pendencias.md](docs/pendencias.md).
