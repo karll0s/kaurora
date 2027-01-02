@@ -49,7 +49,6 @@ recipes/          uma por variante (canal + host)
 modules/
   common.yml      compartilhado por todas
   hosts/          hardware específico
-  profiles/       perfis opcionais (futuro)
 files/system/     vai para / na imagem (skel, temas, configs)
 files/scripts/    identidade, splash, wallpaper
 dotfiles/         fonte editável (+ formato chezmoi)
