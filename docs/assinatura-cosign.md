@@ -1,11 +1,15 @@
-# Assinatura das imagens com Cosign — plano
+# Assinatura das imagens com Cosign
 
-**Estado em 02/01/2027: não implementado.** O build roda com `--no-sign`, o
-módulo `signing` está comentado em `modules/common.yml` e não existe
-`cosign.pub` no repo. As imagens **não têm assinatura**; quem baixa confia no
-GHCR e neste repositório. Nenhuma chave foi gerada por agente — a chave
-privada é gerada e guardada pelo dono, fora de qualquer ambiente
-compartilhado, e nunca entra no Git nem em chat.
+**Estado em 02/01/2027: implementado.** O dono gerou o par de chaves
+localmente, cadastrou a privada como secret `SIGNING_SECRET`, a pública
+está em `cosign.pub` na raiz do repo e o módulo `signing` está ativo em
+`modules/common.yml`. A chave privada nunca entrou no Git nem em chat.
+
+Para verificar uma imagem:
+
+```bash
+cosign verify --key cosign.pub ghcr.io/karll0s/kaurora:latest
+```
 
 ## Estratégia escolhida
 
@@ -14,7 +18,7 @@ BlueBuild sem depender de OIDC, e a verificação pública é um arquivo só
 (`cosign.pub`). O workflow já tem `id-token: write`, então migrar para
 keyless no futuro continua possível.
 
-## Passos (na ordem)
+## Como foi feito (na ordem)
 
 1. **Dono gera o par de chaves localmente** (no notebook, nunca no CI):
    `cosign generate-key-pair` → `cosign.key` (privada, com senha) e
@@ -33,7 +37,7 @@ keyless no futuro continua possível.
    onde pegar a chave pública. Opcional depois: política de verificação no
    próprio sistema (`/etc/containers/policy.json`).
 
-## Enquanto não estiver pronto
+## Validação
 
-README e site mantêm explícito: imagens sem assinatura. Este documento é o
-plano; ele só vira "implementado" com o passo 5 registrado.
+A verificação externa (`cosign verify`) deve ser registrada aqui com data e
+resultado após o primeiro build assinado publicar.

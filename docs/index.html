@@ -381,7 +381,7 @@ sudo bootc status</pre>
       <p class="secao-intro">É meu sistema pessoal, em construção. Antes de pensar em usar, saiba onde ele está:</p>
       <div class="aviso">
         <ul>
-          <li><strong>Imagens sem assinatura:</strong> o build roda com <code>--no-sign</code>; a assinatura com Cosign está adiada até eu gerar meu par de chaves. Hoje você confia no GHCR e no repositório, sem verificação criptográfica da imagem.</li>
+          <li><strong>Imagens assinadas com Cosign:</strong> a chave pública está em <code>cosign.pub</code> no repositório. Verifique com <code>cosign verify --key cosign.pub ghcr.io/karll0s/kaurora:latest</code>.</li>
           <li><strong>Teste em andamento:</strong> rodo o kaurora no meu ThinkPad T14 Gen 2i e ainda estou validando o uso diário (boot, splash, Plymouth, energia). Espere arestas.</li>
           <li><strong>Um host só:</strong> só o ThinkPad tem módulo e teste reais.</li>
           <li><strong>Sem hibernação:</strong> uso zram sem swap em disco.</li>

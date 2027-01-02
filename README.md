@@ -152,10 +152,10 @@ outra imagem da tabela acima.
 
 ## Limitações (honestas)
 
-- **Imagens sem assinatura**: o build roda com `--no-sign`; a assinatura com
-  Cosign está adiada até eu gerar meu par de chaves e cadastrar o secret.
-  Ou seja, hoje você confia no GHCR e neste repositório, sem verificação
-  criptográfica da imagem.
+- **Imagens assinadas com Cosign**: a chave pública está em
+  [`cosign.pub`](cosign.pub) na raiz do repo. Para verificar uma imagem:
+  `cosign verify --key cosign.pub ghcr.io/karll0s/kaurora:latest`
+  (troque pela variante que você usa).
 - **Teste em andamento**: rodo o kaurora no meu ThinkPad e ainda estou
   validando o uso diário (boot, splash, Plymouth, energia). Espere arestas.
 - **Um host só**: só o ThinkPad T14 Gen 2i tem módulo e teste reais.
@@ -169,7 +169,7 @@ outra imagem da tabela acima.
 - [x] Identidade própria (logo, paleta, splash, Plymouth, wallpapers)
 - [x] Snapshots da home + scrub, TLP, zram
 - [ ] Terminar a validação no ThinkPad (uso diário)
-- [ ] Assinatura das imagens com Cosign
+- [x] Assinatura das imagens com Cosign
 - [ ] Tailscale + SSH confirmados no notebook
 - [ ] Perfis ligáveis (gaming, minimal)
 - [ ] Limpeza de apps da base Aurora

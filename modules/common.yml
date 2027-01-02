@@ -110,9 +110,9 @@ modules:
       - "curl -fsSL -o /tmp/bibata.tar.xz https://github.com/ful1e5/Bibata_Cursor/releases/download/v2.0.7/Bibata-Original-Classic-Right.tar.xz && echo '38de477fb3ab1e2e9ffc237c91cb0d100422616e781c2baed05e1d370b9ff201  /tmp/bibata.tar.xz' | sha256sum -c - && tar -xJf /tmp/bibata.tar.xz -C /usr/share/icons"
       - "grep -q '^SHELL=' /etc/default/useradd && sed -i 's|^SHELL=.*|SHELL=/usr/bin/zsh|' /etc/default/useradd || echo 'SHELL=/usr/bin/zsh' >> /etc/default/useradd"
 
-  # Assinatura (cosign) ainda não habilitada: entra depois, quando a chave
-  # for gerada e o secret SIGNING_SECRET for cadastrado no GitHub.
-  # - type: signing
+  # Assinatura Cosign: chave pública em cosign.pub (raiz), privada no
+  # secret SIGNING_SECRET do GitHub Actions.
+  - type: signing
 
   # Regenera o initramfs por último: sem isso o tema Plymouth kaurora
   # (BGRT + watermark) não entra na imagem de boot e o boot usa o tema antigo.
