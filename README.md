@@ -68,3 +68,7 @@ cp /etc/skel/.zshrc ~/.zshrc
 cp -r /etc/skel/.config/fastfetch ~/.config/
 sudo usermod -aG libvirt "$USER"
 ```
+
+## Licença
+
+Meu sistema é software livre sob a [GPL-3.0](LICENSE): pode usar, estudar e modificar — derivados distribuídos continuam abertos na mesma licença.
