@@ -60,3 +60,20 @@ nem texto). Branco puro `#FFFFFF` só em logo sobre fundo escuro; texto corrido 
 2. karllos.log tem um theme-color duplicado `#2E2E33` (padrão do PaperMod) além do
    `#060A14` certo.
 3. A descrição do manifest do blog ainda está em terceira pessoa ("o blog do Karllos").
+
+## Modo claro (off-white frio)
+
+Escolhido em 2027-01-02 — branco puro cega; o claro usa off-white frio.
+
+| Papel | Cor |
+|---|---|
+| Fundo | `#EEF2F5` |
+| Card/superfície | `#F8FAFC` |
+| Input/hover | `#E2EAF0` |
+| Borda | `#D8E2EA` |
+| Texto | `#0A1226` |
+| Texto secundário | `#46586B` |
+| Teal (claro) | `#0F766E` |
+| Roxo aurora (claro) | `#6D4BD8` |
+
+No claro, teal e roxo escurecem pra manter contraste; os tons vivos (`#2DD4BF`/`#7C5CFF`) são do modo escuro.
