@@ -112,3 +112,7 @@ modules:
   # Assinatura (cosign) ainda não habilitada: entra depois, quando a chave
   # for gerada e o secret SIGNING_SECRET for cadastrado no GitHub.
   # - type: signing
+
+  # Regenera o initramfs por último: sem isso o tema Plymouth kaurora
+  # (BGRT + watermark) não entra na imagem de boot e o boot usa o tema antigo.
+  - type: initramfs

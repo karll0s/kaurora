@@ -5,15 +5,18 @@ Rectangle {
     property int stage
     Image {
         anchors.fill: parent
-        source: "images/background.png"
+        source: "images/background.jpg"
         fillMode: Image.PreserveAspectCrop
+        asynchronous: true
     }
     Image {
         id: logo
         anchors.centerIn: parent
-        width: 300; height: 300
+        width: Math.min(root.width, root.height) * 0.32
+        height: width
         source: "images/logo.png"
         fillMode: Image.PreserveAspectFit
+        smooth: true
         SequentialAnimation on opacity {
             loops: Animation.Infinite
             NumberAnimation { from: 1; to: 0.65; duration: 900; easing.type: Easing.InOutSine }
