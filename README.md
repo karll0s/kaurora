@@ -8,6 +8,8 @@ repositório, o CI constrói as imagens e eu só faço `bootc switch` para a
 imagem pronta. Atualização é trocar de imagem; se algo quebrar, volto para a
 anterior com um comando.
 
+🌐 **Site do projeto:** [karll0s.github.io/kaurora](https://karll0s.github.io/kaurora/)
+
 ## Arquitetura
 
 Cada variante é uma pilha de camadas — eu mudo uma camada sem tocar nas
